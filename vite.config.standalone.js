@@ -10,7 +10,6 @@ export default defineConfig({
       entry: resolve(__dirname, 'src/widget-standalone.jsx'),
       name: 'MyWidget',
       fileName: () => 'my-widget.standalone.js',
-      formats: ['iife']
     },
     rollupOptions: {
       output: {
