@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget Script Tag Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #333;
+    }
+    .demo-content {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    code {
+      background: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Widget - Script Tag Integration Example</h1>
+  
+  <div class="demo-content">
+    <h2>How to Use</h2>
+    <p>This page demonstrates how to integrate the widget using a simple script tag.</p>
+    <p>The widget automatically initializes when the page loads and creates a floating button in the bottom-right corner.</p>
+    
+    <h3>Basic Usage:</h3>
+    <pre>&lt;script src="path/to/my-widget.standalone.js"&gt;&lt;/script&gt;</pre>
+    
+    <h3>With Custom API Endpoint:</h3>
+    <pre>&lt;script 
+  src="path/to/my-widget.standalone.js"
+  data-api-endpoint="https://your-api.com/features"&gt;
+&lt;/script&gt;</pre>
+    
+    <h3>Alternative Configuration:</h3>
+    <pre>&lt;script&gt;
+  window.myWidgetConfig = {
+    apiEndpoint: 'https://your-api.com/features'
+  };
+&lt;/script&gt;
+&lt;script src="path/to/my-widget.standalone.js"&gt;&lt;/script&gt;</pre>
+  </div>
+
+  <div class="demo-content">
+    <h2>Interactive Controls</h2>
+    <p>You can control the widget programmatically:</p>
+    <button onclick="updateEndpoint()">Update API Endpoint</button>
+    <button onclick="destroyWidget()">Destroy Widget</button>
+    <button onclick="recreateWidget()">Recreate Widget</button>
+  </div>
+
+  <!-- Widget will be loaded here -->
+  <!-- Using local file for development. Replace with your CDN URL in production -->
+  <script src="../dist-standalone/my-widget.standalone.js" 
+          data-api-endpoint="https://jsonplaceholder.typicode.com/posts?_limit=5"></script>
+
+  <script>
+    function updateEndpoint() {
+      if (window.myWidget) {
+        window.myWidget.updateConfig({
+          apiEndpoint: 'https://jsonplaceholder.typicode.com/users?_limit=5'
+        });
+        alert('API endpoint updated to fetch users instead of posts');
+      }
+    }
+
+    function destroyWidget() {
+      if (window.myWidget) {
+        window.myWidget.destroy();
+        alert('Widget destroyed');
+      }
+    }
+
+    function recreateWidget() {
+      location.reload();
+    }
+  </script>
+</body>
+</html>

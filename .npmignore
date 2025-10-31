@@ -1,0 +1,20 @@
+# Source files (only distribute built files)
+src/
+examples/
+public/
+
+# Configuration files
+vite.config.js
+vite.config.standalone.js
+eslint.config.js
+.gitignore
+
+# Development files
+test.html
+*.log
+.DS_Store
+
+# Standalone build (separate distribution)
+dist-standalone/
+
+# Only include dist/ folder for npm package

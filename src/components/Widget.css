@@ -1,0 +1,258 @@
+/* Widget Styles - Scoped to avoid conflicts */
+.widget-float-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.widget-float-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.widget-float-button:active {
+  transform: scale(0.95);
+}
+
+/* Modal Overlay */
+.widget-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: widgetFadeIn 0.3s ease;
+}
+
+/* Modal Content */
+.widget-modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  animation: widgetSlideIn 0.3s ease;
+}
+
+/* Modal Header */
+.widget-modal-header {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.widget-modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.widget-modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.widget-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Modal Body */
+.widget-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Loading State */
+.widget-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.widget-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: widgetSpin 1s linear infinite;
+}
+
+.widget-loading p {
+  margin-top: 16px;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Error State */
+.widget-error {
+  text-align: center;
+  padding: 20px;
+}
+
+.widget-error p {
+  color: #ef4444;
+  margin-bottom: 16px;
+}
+
+.widget-retry-button,
+.widget-refresh-button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+.widget-retry-button:hover,
+.widget-refresh-button:hover {
+  background: #764ba2;
+}
+
+/* Data Display */
+.widget-data {
+  min-height: 100px;
+}
+
+.widget-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.widget-feature-item {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s;
+}
+
+.widget-feature-item:last-child {
+  border-bottom: none;
+}
+
+.widget-feature-item:hover {
+  background-color: #f9fafb;
+}
+
+.widget-feature-item strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #111827;
+  font-size: 1.05rem;
+}
+
+.widget-feature-item p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.widget-json-data {
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.widget-json-data pre {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #374151;
+  font-family: 'Courier New', monospace;
+}
+
+/* Modal Footer */
+.widget-modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Animations */
+@keyframes widgetFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes widgetSlideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes widgetSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .widget-modal-content {
+    width: 95%;
+    max-height: 90vh;
+    margin: 20px;
+  }
+  
+  .widget-float-button {
+    width: 48px;
+    height: 48px;
+  }
+}

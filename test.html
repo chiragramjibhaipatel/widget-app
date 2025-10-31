@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget Development Test</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      color: #1a202c;
+      margin-top: 0;
+    }
+    .info-box {
+      background: #f7fafc;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    .test-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #edf2f7;
+      border-radius: 8px;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background: #764ba2;
+    }
+    code {
+      background: #2d3748;
+      color: #48bb78;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .status.success {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+    .status.error {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Widget Development Test</h1>
+    
+    <div class="info-box">
+      <h2>Quick Start</h2>
+      <p>This page is for testing your widget during development. The widget is already loaded and you should see a floating button in the bottom-right corner.</p>
+      <p>Current API Endpoint: <code id="current-endpoint">Loading...</code></p>
+    </div>
+
+    <div class="test-section">
+      <h3>Test Controls</h3>
+      
+      <div style="margin-bottom: 20px;">
+        <label for="api-input" style="display: block; margin-bottom: 8px;">Custom API Endpoint:</label>
+        <input 
+          type="text" 
+          id="api-input" 
+          value="https://jsonplaceholder.typicode.com/posts?_limit=5"
+          style="width: 100%; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; margin-bottom: 10px;"
+        />
+        <button onclick="updateEndpoint()">Update Endpoint</button>
+        <button onclick="resetEndpoint()">Reset to Default</button>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button onclick="testPublicAPI('posts')">Test with Posts API</button>
+        <button onclick="testPublicAPI('users')">Test with Users API</button>
+        <button onclick="testPublicAPI('comments')">Test with Comments API</button>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button onclick="destroyWidget()">Destroy Widget</button>
+        <button onclick="location.reload()">Reload Page</button>
+      </div>
+
+      <div id="status" class="status" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Integration Code Examples</h3>
+      
+      <h4>Script Tag Integration:</h4>
+      <pre style="background: #2d3748; color: #f7fafc; padding: 15px; border-radius: 6px; overflow-x: auto;">
+&lt;script 
+  src="path/to/my-widget.standalone.js"
+  data-api-endpoint="https://your-api.com/features"&gt;
+&lt;/script&gt;</pre>
+
+      <h4>NPM Integration:</h4>
+      <pre style="background: #2d3748; color: #f7fafc; padding: 15px; border-radius: 6px; overflow-x: auto;">
+import { Widget } from 'my-widget';
+
+&lt;Widget apiEndpoint="https://your-api.com/features" /&gt;</pre>
+    </div>
+  </div>
+
+  <!-- Load the widget with a test API endpoint -->
+  <script>
+    // Set initial config
+    window.myWidgetConfig = {
+      apiEndpoint: 'https://jsonplaceholder.typicode.com/posts?_limit=5'
+    };
+  </script>
+  
+  <!-- Include the standalone widget -->
+  <script src="./dist-standalone/my-widget.standalone.js"></script>
+
+  <script>
+    // Update current endpoint display
+    function updateCurrentEndpoint() {
+      const display = document.getElementById('current-endpoint');
+      display.textContent = window.myWidgetConfig?.apiEndpoint || 'Default';
+    }
+
+    // Initialize
+    updateCurrentEndpoint();
+
+    function showStatus(message, isSuccess = true) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = 'status ' + (isSuccess ? 'success' : 'error');
+      status.style.display = 'block';
+      
+      setTimeout(() => {
+        status.style.display = 'none';
+      }, 3000);
+    }
+
+    function updateEndpoint() {
+      const input = document.getElementById('api-input');
+      const endpoint = input.value.trim();
+      
+      if (!endpoint) {
+        showStatus('Please enter a valid API endpoint', false);
+        return;
+      }
+
+      if (window.myWidget) {
+        window.myWidget.updateConfig({ apiEndpoint: endpoint });
+        window.myWidgetConfig = { apiEndpoint: endpoint };
+        updateCurrentEndpoint();
+        showStatus('API endpoint updated successfully!');
+      }
+    }
+
+    function resetEndpoint() {
+      const defaultEndpoint = 'https://www.something.com/api/features';
+      document.getElementById('api-input').value = defaultEndpoint;
+      
+      if (window.myWidget) {
+        window.myWidget.updateConfig({ apiEndpoint: defaultEndpoint });
+        window.myWidgetConfig = { apiEndpoint: defaultEndpoint };
+        updateCurrentEndpoint();
+        showStatus('Reset to default endpoint');
+      }
+    }
+
+    function testPublicAPI(type) {
+      const endpoints = {
+        posts: 'https://jsonplaceholder.typicode.com/posts?_limit=5',
+        users: 'https://jsonplaceholder.typicode.com/users?_limit=5',
+        comments: 'https://jsonplaceholder.typicode.com/comments?_limit=5'
+      };
+      
+      const endpoint = endpoints[type];
+      document.getElementById('api-input').value = endpoint;
+      
+      if (window.myWidget) {
+        window.myWidget.updateConfig({ apiEndpoint: endpoint });
+        window.myWidgetConfig = { apiEndpoint: endpoint };
+        updateCurrentEndpoint();
+        showStatus(`Switched to ${type} API`);
+      }
+    }
+
+    function destroyWidget() {
+      if (window.myWidget) {
+        window.myWidget.destroy();
+        showStatus('Widget destroyed. Reload the page to reinitialize.');
+      }
+    }
+
+    // Listen for Enter key in input
+    document.getElementById('api-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        updateEndpoint();
+      }
+    });
+  </script>
+</body>
+</html>
